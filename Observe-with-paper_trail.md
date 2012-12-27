@@ -4,8 +4,8 @@ PaperTrail usually has that information, and it can be obtained by calling `Pape
 
 Example:
 
-`app/models/version_observer.rb`:
 ```ruby
+# app/models/version_observer.rb
 class VersionObserver < ActiveRecord::Observer
   observe :client, :contract # observing multiple models
 
@@ -17,8 +17,8 @@ class VersionObserver < ActiveRecord::Observer
 end
 ```
 
-`app/config/application.rb`:
 ```ruby
+# app/config/application.rb
 config.active_record.observers = :version_observer
 ```
 
