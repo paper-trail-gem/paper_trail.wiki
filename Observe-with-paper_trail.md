@@ -12,7 +12,7 @@ class VersionObserver < ActiveRecord::Observer
   # observe only #create actions here
   def after_create(record)
     # do something useful here instead
-    Rails.logger.error "#{PaperTrail.whodunnit.name} created #{record}
+    Rails.logger.error "#{PaperTrail.whodunnit.name} created #{record}"
   end
 end
 ```
