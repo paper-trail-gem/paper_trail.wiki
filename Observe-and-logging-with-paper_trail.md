@@ -95,6 +95,26 @@ class CreateEventLogs < ActiveRecord::Migration
 end
 ```
 
+You can link related models to `EventLog`.
+
+```ruby
+# app/models/client.rb
+class Client < ActiveRecord::Base
+  has_many :event_logs, as: :event_source
+end
+
+# app/models/contract.rb
+class Contract < ActiveRecord::Base
+  has_many :event_logs, as: :event_source
+end
+
+# app/models/user.rb
+class User < ActiveRecord::Base
+  # not polymorphic
+  has_many :event_logs
+end
+```
+
 You can even export past events from `versions` table to `event_log` table. To keep migrations safe, here it is done in SQL.
 
 ```ruby
