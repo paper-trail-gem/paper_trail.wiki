@@ -26,7 +26,7 @@ Note that observers are unavailable by default in Rails4, but can be added using
 
 Observing with `paper_trail` can be used to store logs in a separate table. The `versions` table can grow large, so you have to squeeze it from time to time, but you can store just event names and only for a few objects in a small separate table.
 
-In this example is assumed that `PaperTrail` stores and returns `user_id` as whodunnit.
+In this example is assumed that `PaperTrail` stores and returns `user_id` as `whodunnit`.
 
 ```ruby
 # app/models/version_observer.rb
@@ -53,7 +53,7 @@ class VersionObserver < ActiveRecord::Observer
     # user sometimes can be empty
     # PaperTrail can be disabled in test
     if PaperTrail.enabled? && user
-      # most straigforward way, paper_trail implementation-independent
+      # most straightforward way, paper_trail implementation-independent
       version = event_source.versions.last
       EventLog.create(user: user, event_source_type: event_source.class.to_s,
         event_source_id: event_source.id, event: event, version_id: version.id)
@@ -62,7 +62,7 @@ class VersionObserver < ActiveRecord::Observer
 end
 ```
 
-The EventLog is polymorphic model:
+The `EventLog` is polymorphic model:
 
 ```ruby
 # app/models/event_log.rb
@@ -95,7 +95,7 @@ class CreateEventLogs < ActiveRecord::Migration
 end
 ```
 
-You can link related models to `EventLog`.
+You can link related models to the `EventLog`.
 
 ```ruby
 # app/models/client.rb
@@ -115,7 +115,7 @@ class User < ActiveRecord::Base
 end
 ```
 
-You can even export past events from `versions` table to `event_log` table. To keep migrations safe, here it is done in SQL.
+You can even export past events from the `versions` table to the `event_logs` table. To keep migrations safe, here it is done in SQL.
 
 ```ruby
 # db/migrate/<some_digits_here>_export_versions_to_event_logs.rb
@@ -129,7 +129,8 @@ class ExportVersionsToEventLogs < ActiveRecord::Migration
   end
 
   def down
-    execute "delete from event_logs where generated"
+    # probably unsafe. some additional attribute can be used to fix this
+    # execute "delete from event_logs"
   end
 end
 ```
