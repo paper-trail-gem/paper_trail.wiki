@@ -130,7 +130,8 @@ class ExportVersionsToEventLogs < ActiveRecord::Migration
 
   def down
     # probably unsafe. some additional attribute can be used to fix this
-    # execute "DELETE FROM event_logs"
+    # i.e. event_logs.generated, use it in INSERT above, and then execute
+    # execute "DELETE FROM event_logs WHERE generated"
   end
 end
 ```
