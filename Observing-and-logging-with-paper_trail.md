@@ -121,16 +121,16 @@ You can even export past events from the `versions` table to the `event_logs` ta
 # db/migrate/<some_digits_here>_export_versions_to_event_logs.rb
 class ExportVersionsToEventLogs < ActiveRecord::Migration
   def up
-    execute "insert into event_logs (version_id, event_source_type, event_source_id,
-      user_id, created_at, updated_at) select v.id, v.item_type as event_source_type,
-      v.item_id as event_source_id, cast(v.whodunnit as integer) as user_id,
-      v.created_at as created_at, v.created_at as updated_at from versions v where
-      v.item_type in ('Client', 'Contract') and v.event in ('create', 'update', 'destroy');"
+    execute "INSERT INTO event_logs (version_id, event_source_type, event_source_id,
+      user_id, created_at, updated_at) SELECT v.id, v.item_type AS event_source_type,
+      v.item_id AS event_source_id, cast(v.whodunnit as integer) AS user_id,
+      v.created_at AS created_at, v.created_at AS updated_at FROM versions v WHERE
+      v.item_type IN ('Client', 'Contract') AND v.event IN ('create', 'update', 'destroy');"
   end
 
   def down
     # probably unsafe. some additional attribute can be used to fix this
-    # execute "delete from event_logs"
+    # execute "DELETE FROM event_logs"
   end
 end
 ```
