@@ -26,6 +26,8 @@ Note that observers are unavailable by default in Rails4, but can be added using
 
 Observing with `paper_trail` can be used to store logs in a separate table. The `versions` table can grow large, so you have to squeeze it from time to time, but you can store just event names and only for a few objects in a small separate table.
 
+In this example is assumed that `PaperTrail` stores and returns `user_id` as whodunnit.
+
 ```ruby
 # app/models/version_observer.rb
 class VersionObserver < ActiveRecord::Observer
@@ -57,6 +59,7 @@ class VersionObserver < ActiveRecord::Observer
         event_source_id: event_source.id, event: event, version_id: version.id)
     end
   end
+end
 ```
 
 The EventLog is polymorphic model:
@@ -88,6 +91,25 @@ class CreateEventLogs < ActiveRecord::Migration
     add_index :event_logs, [:event_source_id, :event_source_type]
     add_index :event_logs, :user_id
     add_index :event_logs, :version_id
+  end
+end
+```
+
+You can even export past events from `versions` table to `event_log` table. To keep migrations safe, here it is done in SQL.
+
+```ruby
+# db/migrate/<some_digits_here>_export_versions_to_event_logs.rb
+class ExportVersionsToEventLogs < ActiveRecord::Migration
+  def up
+    execute "insert into event_logs (version_id, event_source_type, event_source_id,
+      user_id, created_at, updated_at) select v.id, v.item_type as event_source_type,
+      v.item_id as event_source_id, cast(v.whodunnit as integer) as user_id,
+      v.created_at as created_at, v.created_at as updated_at from versions v where
+      v.item_type in ('Client', 'Contract') and v.event in ('create', 'update', 'destroy');"
+  end
+
+  def down
+    execute "delete from event_logs where generated"
   end
 end
 ```
