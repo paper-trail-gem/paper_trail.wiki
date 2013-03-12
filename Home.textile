@@ -2,4 +2,4 @@ Welcome to the paper_trail wiki!
 
 "Selective paper_trail in RSpec":http://teamcoding.com/blog/selective_paper_trail_in_rspec.
 
-"Observing and logging with paper_trail":https://github.com/airblade/paper_trail/wiki/Observe-with-paper_trail.
+"Observing and logging with paper_trail":https://github.com/airblade/paper_trail/wiki/Observing-and-logging-with-paper_trail.
