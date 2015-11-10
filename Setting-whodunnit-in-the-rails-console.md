@@ -21,3 +21,30 @@ elsif File.basename($0) == "rake"
   PaperTrail.whodunnit = "#{`whoami`.strip}: rake #{ARGV.join ' '}"
 end
 ```
+
+You can also force every console user to type something with this monkey patch
+
+```
+module Rails
+  class Console
+
+    initialize = instance_method(:initialize)
+
+    define_method :initialize do |*args|
+      puts 'Welcome'
+
+      name = nil
+      until name.present? do
+        puts 'Who are you?'
+        name = gets
+        puts 'Mmmm?' unless name.present?
+      end
+
+      puts "Hi #{name}"
+
+      PaperTrail.whodunnit = "#{name.chomp} - from console"
+      initialize.bind(self).call(*args)
+    end
+  end
+end
+```
