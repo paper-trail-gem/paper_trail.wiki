@@ -24,7 +24,7 @@ end
 
 You can also force every console user to type something with this monkey patch
 
-```
+```ruby
 module Rails
   class Console
 
