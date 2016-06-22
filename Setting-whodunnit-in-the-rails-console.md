@@ -17,8 +17,8 @@ PaperTrail::Rails::Engine.eager_load!
 
 if defined?(::Rails::Console)
   PaperTrail.whodunnit = "#{`whoami`.strip}: console"
-elsif File.basename($0) == "rake"
-  PaperTrail.whodunnit = "#{`whoami`.strip}: rake #{ARGV.join ' '}"
+elsif defined?(Rake) && Rake.application.name
+  PaperTrail.whodunnit = "#{`whoami`.strip}: #{File.basename($0)} #{ARGV.join ' '}"
 end
 ```
 
