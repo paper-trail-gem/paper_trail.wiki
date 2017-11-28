@@ -15,7 +15,7 @@ the username of the current user from the OS, like this:
 # the following line is required for PaperTrail >= 4.0.0 with Rails
 PaperTrail::Rails::Engine.eager_load!
 
-PaperTrail.whodunnit = if Rails.const_defined?('Console')
+PaperTrail.whodunnit = if Rails.const_defined?('Console') || $rails_rake_task
                          "#{`whoami`.strip}: console"
                        else
                          "#{`whoami`.strip}: #{File.basename($PROGRAM_NAME)} #{ARGV.join ' '}"
