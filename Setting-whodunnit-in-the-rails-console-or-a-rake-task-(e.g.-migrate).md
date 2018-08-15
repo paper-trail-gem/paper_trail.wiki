@@ -15,11 +15,14 @@ the username of the current user from the OS, like this:
 # the following line is required for PaperTrail >= 4.0.0 with Rails
 PaperTrail::Rails::Engine.eager_load!
 
-PaperTrail.whodunnit = if Rails.const_defined?('Console') || $rails_rake_task
-                         "#{`whoami`.strip}: console"
-                       else
-                         "#{`whoami`.strip}: #{File.basename($PROGRAM_NAME)} #{ARGV.join ' '}"
-                       end
+# Defer evaluation in case we're using spring loader (otherwise it would be something like "spring app    | app | started 13 secs ago | development")
+PaperTrail.whodunnit = ->() {
+  if Rails.const_defined?('Console') || $rails_rake_task
+    "#{`whoami`.strip}: console"
+  else
+    "#{`whoami`.strip}: #{File.basename($PROGRAM_NAME)} #{ARGV.join ' '}"
+  end
+}
 ```
 
 You can also force every console user to type something with this monkey patch
