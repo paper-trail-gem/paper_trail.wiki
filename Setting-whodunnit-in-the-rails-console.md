@@ -1,4 +1,4 @@
-or a rake task (e.g. migrate)
+This page describes ways of setting `whodunnit` for use in the rails console or other rails commands / rake tasks (like `rake db:migrate`).
 
 ## Manually setting
 
