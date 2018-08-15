@@ -1,3 +1,7 @@
+or a rake task (e.g. migrate)
+
+## Manually setting
+
 In a console session you can manually set who is responsible like this:
 
 ```ruby
@@ -5,6 +9,8 @@ PaperTrail.request.whodunnit = 'Andy Stewart'
 widget.update_attributes :name => 'Wibble'
 widget.versions.last.whodunnit              # Andy Stewart
 ```
+
+## Setting automatically based on current OS user
 
 You can avoid having to do this manually by setting your initializer to pick up
 the username of the current user from the OS, like this:
@@ -25,7 +31,9 @@ PaperTrail.request.whodunnit = ->() {
 }
 ```
 
-You can also force every console user to type something with this monkey patch
+## Require users to enter their name when launching rails console
+
+You can also force every console user to type enter their name:
 
 ```ruby
 module Rails
