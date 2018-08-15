@@ -1,7 +1,7 @@
 In a console session you can manually set who is responsible like this:
 
 ```ruby
-PaperTrail.whodunnit = 'Andy Stewart'
+PaperTrail.request.whodunnit = 'Andy Stewart'
 widget.update_attributes :name => 'Wibble'
 widget.versions.last.whodunnit              # Andy Stewart
 ```
@@ -16,7 +16,7 @@ the username of the current user from the OS, like this:
 PaperTrail::Rails::Engine.eager_load!
 
 # Defer evaluation in case we're using spring loader (otherwise it would be something like "spring app    | app | started 13 secs ago | development")
-PaperTrail.whodunnit = ->() {
+PaperTrail.request.whodunnit = ->() {
   if Rails.const_defined?('Console') || $rails_rake_task
     "#{`whoami`.strip}: console"
   else
@@ -45,7 +45,7 @@ module Rails
 
       puts "Hi #{name}"
 
-      PaperTrail.whodunnit = "#{name.chomp} - from console"
+      PaperTrail.request.whodunnit = "#{name.chomp} - from console"
       initialize.bind(self).call(*args)
     end
   end
