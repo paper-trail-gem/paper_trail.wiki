@@ -65,7 +65,7 @@ end
 
 Being prompted for a name every time can be annoying if you frequently use the console to just run read-only queries. We only really need to know who you are *if* you update any records. Here's a variation that only asks for your name at the moment the first record change occurs ...
 
-```
+```ruby
 # config/initializers/console.rb
 
 Rails.application.configure do
