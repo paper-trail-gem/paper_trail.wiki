@@ -89,7 +89,7 @@ end
 If you want to reserve the `whodunnit` field for only storing the actual name or id of the human who made the change but still want to record which command and which source location the change was made from, you can add some fields:
 
 
-```
+```ruby
 class VersionsAddSourceLocation < ActiveRecord::Migration[5.1]
   def change
     change_table :versions do |t|
@@ -102,7 +102,7 @@ end
 
 and do something like this in an initializer:
 
-```
+```ruby
 # config/initializers/paper_trail.rb
 
 # Store some metadata about where the change came from, even for rake tasks, etc.
