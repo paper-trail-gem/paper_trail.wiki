@@ -36,26 +36,20 @@ PaperTrail.request.whodunnit = ->() {
 You can also force every console user to type enter their name:
 
 ```ruby
-module Rails
-  class Console
+Rails.application.configure do
+  console do
+    puts 'Welcome'
 
-    initialize = instance_method(:initialize)
-
-    define_method :initialize do |*args|
-      puts 'Welcome'
-
-      name = nil
-      until name.present? do
-        puts 'Who are you?'
-        name = gets
-        puts 'Mmmm?' unless name.present?
-      end
-
-      puts "Hi #{name}"
-
-      PaperTrail.request.whodunnit = "#{name.chomp} - from console"
-      initialize.bind(self).call(*args)
+    name = nil
+    until name.present? do
+      puts 'Who are you?'
+      name = gets
+      puts 'Mmmm?' unless name.present?
     end
+
+    puts "Hi #{name}"
+
+    PaperTrail.request.whodunnit = "#{name.chomp} - from console"
   end
 end
 ```
