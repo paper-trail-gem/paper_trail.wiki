@@ -6,7 +6,7 @@ In a console session you can manually set who is responsible like this:
 
 ```ruby
 PaperTrail.request.whodunnit = 'Andy Stewart'
-widget.update_attributes :name => 'Wibble'
+widget.update :name => 'Wibble'
 widget.versions.last.whodunnit              # Andy Stewart
 ```
 
