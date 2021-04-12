@@ -18,7 +18,7 @@ the username of the current user from the OS, like this:
 ```ruby
 # config/initializers/paper_trail.rb
 
-# the following line is required for PaperTrail >= 4.0.0 with Rails
+# the following line is required for PaperTrail >= 4.0.0 and < 12.0.0 with Rails
 PaperTrail::Rails::Engine.eager_load!
 
 # Defer evaluation in case we're using spring loader (otherwise it would be something like "spring app    | app | started 13 secs ago | development")
