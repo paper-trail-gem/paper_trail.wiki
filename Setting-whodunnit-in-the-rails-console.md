@@ -24,9 +24,9 @@ PaperTrail::Rails::Engine.eager_load!
 # Defer evaluation in case we're using spring loader (otherwise it would be something like "spring app    | app | started 13 secs ago | development")
 PaperTrail.request.whodunnit = ->() {
   if Rails.const_defined?('Console') || File.basename($PROGRAM_NAME) == 'rake'
-    "#{`whoami`.strip}: console"
+    "#{ENV['USER']}: console"
   else
-    "#{`whoami`.strip}: #{File.basename($PROGRAM_NAME)} #{ARGV.join ' '}"
+    "#{ENV['USER']}: #{File.basename($PROGRAM_NAME)} #{ARGV.join ' '}"
   end
 }
 ```
